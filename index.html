@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AskBack is a Socratic tutor that asks questions back instead of showing the answer.">
+    <title>AskBack — Socratic Tutor</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="header-top">
+          <a class="brand" href="#home" data-action="home" aria-label="AskBack home">AskBack</a>
+          <span class="engine-badge" id="engine-badge">Engine: local rule engine (no API key)</span>
+        </div>
+        <p class="tagline">It never gives you the answer. It asks until you find it.</p>
+      </header>
+
+      <main id="app" tabindex="-1"></main>
+
+      <footer class="site-footer">
+        <p>Demo questions are hand-written examples, not real exam questions.</p>
+        <details class="settings-details" id="settings-details">
+          <summary>Settings</summary>
+          <form id="settings-form" class="settings-form">
+            <p class="settings-copy">Optional OpenAI-compatible rephrasing. Your key stays in this browser's localStorage.</p>
+            <label>
+              Endpoint
+              <input id="settings-endpoint" name="endpoint" type="url" placeholder="https://example.com/v1/chat/completions" autocomplete="off">
+            </label>
+            <label>
+              API key
+              <input id="settings-api-key" name="apiKey" type="password" placeholder="Optional" autocomplete="off">
+            </label>
+            <label>
+              Model
+              <input id="settings-model" name="model" type="text" placeholder="your-model" autocomplete="off">
+            </label>
+            <div class="settings-actions">
+              <button type="submit" class="button button-secondary">Save settings</button>
+              <span id="settings-status" class="form-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </details>
+      </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
